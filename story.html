@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Kōrero o Aoroa — The Story of Aoroa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --otago-blue: #00263A;
+            --otago-gold: #F0AB00;
+            --whenua-deep: #1a1a2e;
+            --whenua-earth: #2d1f1f;
+            --pounamu: #2d6a4f;
+            --pounamu-light: #40916c;
+            --pounamu-pale: #d8f3dc;
+            --moana: #1b4965;
+            --moana-light: #5fa8d3;
+            --moana-pale: #caf0f8;
+            --kowhai: #d4a843;
+            --kowhai-light: #fef3c7;
+            --whero: #8b2500;
+            --whero-light: #fde8e8;
+            --rangi: #4a90d9;
+            --rangi-light: #b8d4f0;
+            --ma-white: #fefae0;
+            --bg-warm: #faf8f5;
+            --text-dark: #1a1a1a;
+            --text-mid: #4a4a4a;
+            --text-light: #6b6b6b;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-bg-dark: rgba(0, 0, 0, 0.25);
+            --glass-border-dark: rgba(255, 255, 255, 0.1);
+            --glass-bg-light: rgba(255, 255, 255, 0.7);
+            --glass-border-light: rgba(255, 255, 255, 0.9);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--whenua-deep);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            transition: background 1.5s ease;
+        }
+
+        .bg-layer.phase-welcome {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 40%, #2d1f1f 100%);
+        }
+        .bg-layer.phase-journey {
+            background: linear-gradient(180deg, #0d1b2a 0%, #1b2838 40%, #1a1a2e 100%);
+        }
+        .bg-layer.phase-ch1 {
+            background: linear-gradient(180deg, #1a1a2e 0%, #2d1f1f 50%, #3d2c2c 100%);
+        }
+        .bg-layer.phase-ch2 {
+            background: linear-gradient(180deg, #1b2838 0%, #1a1a2e 50%, #2d1f1f 100%);
+        }
+        .bg-layer.phase-ch3 {
+            background: linear-gradient(180deg, #0d2137 0%, #1b4965 50%, #2d6a4f 100%);
+        }
+        .bg-layer.phase-ch4 {
+            background: linear-gradient(180deg, #1b4965 0%, #2d6a4f 50%, #40916c 100%);
+        }
+        .bg-layer.phase-ch5 {
+            background: linear-gradient(180deg, #2d6a4f 0%, #1b4965 50%, #0d2137 100%);
+        }
+        .bg-layer.phase-complete {
+            background: linear-gradient(180deg, #00263A 0%, #2d6a4f 40%, #d4a843 100%);
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.6;
+            transition: opacity 1.5s ease;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Kowhaiwhai accent */
+        .kowhaiwhai-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--whero) 0%, var(--kowhai) 25%, var(--pounamu) 50%, var(--kowhai) 75%, var(--whero) 100%);
+            z-index: 1000;
+        }
+
+        /* === MAIN CONTAINER === */
+        .app {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* === SCREENS === */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 880px;
+            animation: screenIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .screen.active { display: block; }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* === GLASS PANELS === */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .glass-dark {
+            background: var(--glass-bg-dark);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border-dark);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .glass-light {
+            background: var(--glass-bg-light);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* === CULTURAL NOTICE === */
+        .cultural-notice {
+            background: rgba(212, 168, 67, 0.15);
+            border: 1px solid rgba(212, 168, 67, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            font-size: 11px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+        }
+
+        .cultural-notice strong {
+            color: var(--kowhai);
+        }
+
+        /* === WELCOME SCREEN === */
+        .welcome-content {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .welcome-icon {
+            width: 80px; height: 80px;
+            margin: 0 auto 32px;
+            position: relative;
+        }
+
+        .welcome-icon svg {
+            width: 100%; height: 100%;
+            filter: drop-shadow(0 0 20px rgba(212, 168, 67, 0.4));
+        }
+
+        .welcome-pretitle {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--kowhai);
+            margin-bottom: 12px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.3s;
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.5s;
+        }
+
+        .welcome-title .gold { color: var(--kowhai); }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 32px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.7s;
+        }
+
+        .welcome-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 560px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.9s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--kowhai) 0%, #c4982d 100%);
+            color: var(--otago-blue);
+            box-shadow: 0 4px 20px rgba(212, 168, 67, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(212, 168, 67, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 10px 20px;
+            font-size: 13px;
+        }
+
+        .btn-back:hover { color: white; }
+
+        .btn-course {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            padding: 20px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-course:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-course .course-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .btn-course .course-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .btn-course .course-info .course-te-reo {
+            font-size: 13px;
+            color: var(--kowhai);
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+
+        .btn-course .course-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.4;
+        }
+
+        .btn-course .course-arrow {
+            margin-left: auto;
+            font-size: 18px;
+            opacity: 0.4;
+            transition: opacity 0.3s;
+        }
+
+        .btn-course:hover .course-arrow { opacity: 1; }
+
+        /* === JOURNEY MAP === */
+        .journey-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .journey-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .journey-header p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .journey-path {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .journey-node {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .journey-node:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(4px);
+        }
+
+        .journey-node.visited {
+            border-color: rgba(45, 106, 79, 0.5);
+        }
+
+        .journey-node .node-marker {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .journey-node:nth-child(1) .node-marker { background: rgba(45, 31, 31, 0.8); }
+        .journey-node:nth-child(2) .node-marker { background: rgba(27, 73, 101, 0.8); }
+        .journey-node:nth-child(3) .node-marker { background: rgba(13, 33, 55, 0.8); }
+        .journey-node:nth-child(4) .node-marker { background: rgba(45, 106, 79, 0.8); }
+        .journey-node:nth-child(5) .node-marker { background: rgba(212, 168, 67, 0.3); }
+
+        .journey-node .node-content {
+            flex: 1;
+        }
+
+        .journey-node .node-chapter {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--kowhai);
+            margin-bottom: 4px;
+        }
+
+        .journey-node .node-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .journey-node .node-subtitle {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        .journey-node .node-status {
+            font-size: 18px;
+            opacity: 0.4;
+        }
+
+        .journey-node.visited .node-status { opacity: 1; }
+
+        .journey-progress {
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .journey-progress .progress-track {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin: 8px auto 0;
+            overflow: hidden;
+        }
+
+        .journey-progress .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pounamu), var(--kowhai));
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        /* === CHAPTER SCREENS === */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .chapter-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--kowhai);
+        }
+
+        .chapter-title {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .chapter-subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            margin-bottom: 32px;
+        }
+
+        .chapter-body {
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .chapter-body p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 16px;
+        }
+
+        .chapter-body p:last-child { margin-bottom: 0; }
+
+        /* Te Reo Highlight */
+        .te-reo-block {
+            background: rgba(212, 168, 67, 0.12);
+            border-left: 3px solid var(--kowhai);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 20px 0;
+        }
+
+        .te-reo-block .te-reo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--kowhai);
+            margin-bottom: 4px;
+        }
+
+        .te-reo-block .translation {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+
+        /* Quote Block */
+        .quote-block {
+            background: rgba(255, 255, 255, 0.06);
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 24px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 24px 0;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.8;
+        }
+
+        .quote-block .attribution {
+            display: block;
+            margin-top: 12px;
+            font-style: normal;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* === REVEAL CARDS === */
+        .reveal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .reveal-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reveal-card:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .reveal-card.expanded {
+            grid-column: 1 / -1;
+        }
+
+        .reveal-card-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reveal-card-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .reveal-card-header h4 {
+            font-size: 15px;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .reveal-card-header .expand-icon {
+            font-size: 14px;
+            opacity: 0.4;
+            transition: transform 0.3s ease;
+        }
+
+        .reveal-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .reveal-card-body {
+            display: none;
+            padding: 0 20px 20px;
+        }
+
+        .reveal-card.expanded .reveal-card-body {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal-card-body p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 12px;
+        }
+
+        .reveal-card-body p:last-child { margin-bottom: 0; }
+
+        /* === INTERACTIVE TIMELINE === */
+        .timeline {
+            position: relative;
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--whenua-earth) 0%, var(--moana) 40%, var(--pounamu) 70%, var(--kowhai) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -26px;
+            top: 18px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: var(--whenua-deep);
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .timeline-item.active .timeline-marker {
+            background: var(--kowhai);
+            border-color: var(--kowhai);
+            box-shadow: 0 0 12px rgba(212, 168, 67, 0.5);
+        }
+
+        .timeline-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-card {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .timeline-item.active .timeline-card {
+            border-color: rgba(212, 168, 67, 0.3);
+        }
+
+        .timeline-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-card .timeline-te-reo {
+            font-size: 13px;
+            color: var(--kowhai);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .timeline-card-body {
+            display: none;
+        }
+
+        .timeline-item.active .timeline-card-body {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .timeline-card-body p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 8px;
+        }
+
+        /* === DRAG AND DROP === */
+        .dnd-section {
+            margin: 28px 0;
+        }
+
+        .dnd-instruction {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .dnd-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .dnd-sources {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dnd-item {
+            padding: 14px 18px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            cursor: grab;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .dnd-item:active { cursor: grabbing; }
+
+        .dnd-item:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(4px);
+        }
+
+        .dnd-item.placed {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .dnd-targets {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dnd-target {
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-sm);
+            min-height: 52px;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+        }
+
+        .dnd-target.drag-over {
+            border-color: var(--kowhai);
+            background: rgba(212, 168, 67, 0.1);
+        }
+
+        .dnd-target.correct {
+            border-color: var(--pounamu);
+            border-style: solid;
+            background: rgba(45, 106, 79, 0.15);
+        }
+
+        .dnd-target.correct .dnd-target-label {
+            color: var(--pounamu-light);
+            font-weight: 600;
+        }
+
+        .dnd-target.incorrect {
+            animation: headShake 0.5s ease;
+        }
+
+        @keyframes headShake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-4px); }
+            30%, 60%, 90% { transform: translateX(4px); }
+        }
+
+        .dnd-result {
+            text-align: center;
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            display: none;
+        }
+
+        .dnd-result.show { display: block; }
+
+        .dnd-result.success {
+            background: rgba(45, 106, 79, 0.2);
+            border: 1px solid rgba(45, 106, 79, 0.4);
+            color: var(--pounamu-pale);
+        }
+
+        /* === REFLECTION === */
+        .reflection-panel {
+            background: rgba(45, 106, 79, 0.1);
+            border: 1px solid rgba(45, 106, 79, 0.3);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin: 28px 0;
+        }
+
+        .reflection-panel h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--pounamu-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reflection-panel p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .reflection-textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .reflection-textarea:focus {
+            outline: none;
+            border-color: var(--pounamu);
+        }
+
+        .reflection-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .reflection-saved {
+            font-size: 12px;
+            color: var(--pounamu-light);
+            margin-top: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .reflection-saved.visible { opacity: 1; }
+
+        /* === CHAPTER FOOTER === */
+        .chapter-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+        }
+
+        /* === COMPLETION SCREEN === */
+        .completion-content {
+            text-align: center;
+            padding: 48px 40px;
+        }
+
+        .completion-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+
+        .completion-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .completion-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            margin-bottom: 32px;
+        }
+
+        .completion-message {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .continue-learning-header {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--kowhai);
+            margin-bottom: 20px;
+        }
+
+        .course-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        /* === KARAKIA PANEL === */
+        .karakia-panel {
+            background: rgba(212, 168, 67, 0.08);
+            border: 1px solid rgba(212, 168, 67, 0.2);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin: 24px 0;
+        }
+
+        .karakia-panel h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--kowhai);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .karakia-lines {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .karakia-lines .te-reo-line {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+        }
+
+        .karakia-translation {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 168, 67, 0.15);
+        }
+
+        .karakia-translation .eng-line {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            line-height: 2;
+        }
+
+        /* === CLOUD VISUALISATION === */
+        .cloud-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 28px 0;
+        }
+
+        .cloud-card {
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .cloud-card.aonui {
+            background: linear-gradient(135deg, rgba(95, 168, 211, 0.2) 0%, rgba(74, 144, 217, 0.1) 100%);
+            border: 1px solid rgba(95, 168, 211, 0.3);
+        }
+
+        .cloud-card.aoroa {
+            background: linear-gradient(135deg, rgba(212, 168, 67, 0.15) 0%, rgba(45, 106, 79, 0.1) 100%);
+            border: 1px solid rgba(212, 168, 67, 0.3);
+        }
+
+        .cloud-card .cloud-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .cloud-card h4 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .cloud-card .cloud-alignment {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--kowhai);
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .cloud-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .cloud-together {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .cloud-together p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .cloud-together strong {
+            color: var(--kowhai);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 700px) {
+            .welcome-title { font-size: 28px; }
+            .welcome-content { padding: 40px 24px; }
+            .chapter-title { font-size: 26px; }
+            .chapter-body { padding: 24px; }
+            .reveal-grid { grid-template-columns: 1fr; }
+            .dnd-container { grid-template-columns: 1fr; }
+            .cloud-visual { grid-template-columns: 1fr; }
+            .completion-content { padding: 32px 24px; }
+            .completion-title { font-size: 28px; }
+        }
+    </style>
+</head><body><div class="bg-layer phase-welcome" id="bgLayer"></div>
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+<!-- Kowhaiwhai accent -->
+<div class="kowhaiwhai-bar"></div>
+<div class="app"><!-- ============ WELCOME SCREEN ============ -->
+<div class="screen active" id="screen-welcome">
+<div class="glass welcome-content">
+<div class="cultural-notice"><strong>Cultural Content Notice:</strong> The narratives, language, and cultural concepts presented in this learning experience are drawn from the Kāi Tahu tradition of Tāwhaki. All cultural content has been developed under the guidance of the Office of the Deputy Vice-Chancellor (Māori). These are living traditions belonging to mana whenua. They are shared here with respect, in the spirit of learning and understanding.</div>
+<div class="welcome-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" stroke="url(#gold-grad)" stroke-width="2" opacity="0.6"></circle>
+                    <circle cx="40" cy="40" r="24" stroke="url(#gold-grad)" stroke-width="1.5" opacity="0.4"></circle>
+                    <circle cx="40" cy="40" r="12" fill="url(#gold-grad)" opacity="0.8"></circle>
+                    <path d="M40 4 L40 16 M40 64 L40 76 M4 40 L16 40 M64 40 L76 40" stroke="url(#gold-grad)" stroke-width="1" opacity="0.3"></path>
+                    <path d="M16 16 L24 24 M56 56 L64 64 M64 16 L56 24 M16 64 L24 56" stroke="url(#gold-grad)" stroke-width="1" opacity="0.2"></path>
+                    <defs>
+                        <linearGradient id="gold-grad" x1="0" y1="0" x2="80" y2="80">
+                            <stop offset="0%" stop-color="#d4a843"></stop>
+                            <stop offset="100%" stop-color="#F0AB00"></stop>
+                        </linearGradient>
+                    </defs>
+                </svg></div>
+<div class="welcome-pretitle">Te Ara Mātauraka</div>
+<h1 class="welcome-title">Te Kōrero o <span class="gold">Aoroa</span></h1>
+<p class="welcome-subtitle">The Story of Aoroa</p>
+<p class="welcome-desc">Every time you log in to Aoroa, you step into a name that carries centuries of tradition. This experience will take you on a journey through the Kāi Tahu narrative of Tāwhaki - the story behind our digital learning environment and the names we carry.</p>
+<button class="btn btn-primary" onclick="showScreen('journey')"> Begin the Journey <span>→</span> </button>
+<p style="margin-top:24px;font-size:14px"><a href="./" style="color:rgba(255,255,255,0.7)">← Back to the glossary</a></p></div>
+</div>
+<!-- ============ JOURNEY MAP ============ -->
+<div class="screen" id="screen-journey">
+<div class="journey-header">
+<h2>Te Ara - The Pathway</h2>
+<p>Explore each chapter at your own pace. There is no right order - only your own journey.</p>
+</div>
+<div class="journey-path">
+<div class="journey-node" id="node-ch1" onclick="showScreen('ch1')">
+<div class="node-marker">🌑</div>
+<div class="node-content">
+<div class="node-chapter">Chapter 1</div>
+<div class="node-title">Te Tīmatanga</div>
+<div class="node-subtitle">The Beginning - Where the traditions come from</div>
+</div>
+<div class="node-status" id="status-ch1">○</div>
+</div>
+<div class="journey-node" id="node-ch2" onclick="showScreen('ch2')">
+<div class="node-marker">⚡</div>
+<div class="node-content">
+<div class="node-chapter">Chapter 2</div>
+<div class="node-title">Ko Tāwhaki</div>
+<div class="node-subtitle">The Ancestor - Who Tāwhaki was and why his journey matters</div>
+</div>
+<div class="node-status" id="status-ch2">○</div>
+</div>
+<div class="journey-node" id="node-ch3" onclick="showScreen('ch3')">
+<div class="node-marker">☁️</div>
+<div class="node-content">
+<div class="node-chapter">Chapter 3</div>
+<div class="node-title">Te Pikinga</div>
+<div class="node-subtitle">The Ascent - Tāwhaki's journey through the heavens</div>
+</div>
+<div class="node-status" id="status-ch3">○</div>
+</div>
+<div class="journey-node" id="node-ch4" onclick="showScreen('ch4')">
+<div class="node-marker">🌿</div>
+<div class="node-content">
+<div class="node-chapter">Chapter 4</div>
+<div class="node-title">Ngā Kete e Toru</div>
+<div class="node-subtitle">The Three Baskets - The knowledge Tāwhaki sought</div>
+</div>
+<div class="node-status" id="status-ch4">○</div>
+</div>
+<div class="journey-node" id="node-ch5" onclick="showScreen('ch5')">
+<div class="node-marker">✦</div>
+<div class="node-content">
+<div class="node-chapter">Chapter 5</div>
+<div class="node-title">Ko Aoroa, Ko Aonui</div>
+<div class="node-subtitle">The Names We Carry - What Aoroa and Aonui mean</div>
+</div>
+<div class="node-status" id="status-ch5">○</div>
+</div>
+</div>
+<div class="journey-progress"><span id="progressText">0 of 5 chapters explored</span>
+<div class="progress-track">
+<div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+<!-- ============ CHAPTER 1: TE TĪMATANGA ============ -->
+<div class="screen" id="screen-ch1">
+<div class="chapter-nav"><button class="btn btn-back" onclick="showScreen('journey')">← Te Ara</button> <span class="chapter-tag">Chapter 1 of 5</span></div>
+<h1 class="chapter-title">Te Tīmatanga</h1>
+<p class="chapter-subtitle">The Beginning</p>
+<div class="chapter-body glass-dark">
+<p>The story of Aoroa begins long before the platform, before the University, before Ōtepoti itself. It begins with the oral traditions of Kāi Tahu - pūrākau kōrero that have been carried across generations, shaped by the people and the places that hold them.</p>
+<p>The Kāi Tahu narrative of Tāwhaki derives from a larger document of traditions known as <strong>Kai A Te Pō Te Tīmataka Mai</strong>. The paramount rakatira of Moeraki, <strong>Matiaha Tiramōrehu</strong>, is responsible for these traditions, and is recorded as the best authority on Māori traditions of the South Island.</p>
+<div class="quote-block">Oral Māori traditions - pūrākau kōrero - can be similar or different in their themes, characters, or storylines depending on who is telling the story. This is because pūrākau are living oral traditions that are closely tied to each iwi's whakapapa, demographic, and practices.</div>
+<p>This is an important idea to hold as you explore this course. The version of the Tāwhaki narrative presented here is the Kāi Tahu version - grounded in the traditions of mana whenua, the tangata whenua of this place. Other iwi carry their own versions of Tāwhaki, with their own characters, details, and emphases. None is more or less correct than another. Each belongs to its people.</p>
+<p>What matters here is that Ōtākou Whakaihu Waka sits within the takiwā of Kāi Tahu, and the digital learning environment you use every day carries names drawn from this specific tradition. Understanding those names begins with understanding where they come from.</p>
+</div>
+<div class="reveal-grid">
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(45,31,31,0.6);">📜</div>
+<h4>What is a Pūrākau?</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>A pūrākau is a traditional narrative - a story that carries knowledge, values, and whakapapa across generations. Pūrākau are not myths or legends in the Western sense. They are living traditions: told, retold, and reinterpreted by the people who hold them. They contain layers of meaning - genealogical, spiritual, practical, and philosophical.</p>
+<p>The Tāwhaki pūrākau is one of the most significant in the Kāi Tahu tradition. It speaks to the pursuit of knowledge, the courage required to seek it, and the responsibilities that come with carrying it.</p>
+</div>
+</div>
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(27,73,101,0.6);">🏔️</div>
+<h4>Who was Matiaha Tiramōrehu?</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>Matiaha Tiramōrehu was the paramount rakatira (chief) of Moeraki, one of the principal Kāi Tahu settlements on the east coast of Te Waipounamu. He is recorded as the foremost authority on the traditional knowledge of Southern Māori.</p>
+<p>The traditions he carried - including the Tāwhaki narrative - form part of the foundational knowledge base of Kāi Tahu. When you encounter the story of Tāwhaki in this course, you are engaging with traditions that Tiramōrehu was recognised as holding and transmitting.</p>
+</div>
+</div>
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(45,106,79,0.6);">🌿</div>
+<h4>Pūrākau in Our Spaces</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>The Ōtākou Whakaihu Waka communities work in amongst pūrākau daily. The Tāwhaki narrative is already present in architecture, lecture theatres, halls, and in the unmistakable identity pou - Tāwhaki - on campus.</p>
+<p>Pūrākau, manifested through these mediums, acknowledge whakapapa, connect people to place, and give form to mātauraka within our learning spaces - informing the wānaka on how we shape, see, and create.</p>
+</div>
+</div>
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(212,168,67,0.3);">💡</div>
+<h4>Why This Story, Here?</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>Aoroa and Aonui are already the names of your learning platforms. They were gifted by Māori staff in the Office of the Deputy Vice-Chancellor (Māori), drawn from the Kāi Tahu narrative of Tāwhaki. This course exists so that every person who logs in understands the depth of what those names carry.</p>
+<p>A name without understanding is just a word. This course is an invitation to move beyond the word and into the narrative.</p>
+</div>
+</div>
+</div>
+<div class="reflection-panel">
+<h4>💭 Pause and Reflect</h4>
+<p>Before you move deeper into the narrative, take a moment. What do you already know - or what have you already noticed - about Māori traditions, narratives, or cultural elements on campus or in Aoroa?</p>
+<textarea class="reflection-textarea" id="reflect-ch1" placeholder="Your thoughts are saved privately on this device only. They are not submitted or assessed." oninput="saveReflection('ch1', this.value)"></textarea>
+<div class="reflection-saved" id="saved-ch1">Saved to this device</div>
+</div>
+<div class="chapter-footer"><button class="btn btn-back" onclick="showScreen('journey')">← Te Ara</button> <button class="btn btn-primary" onclick="showScreen('ch2')">Ko Tāwhaki →</button></div>
+</div>
+<!-- ============ CHAPTER 2: KO TĀWHAKI ============ -->
+<div class="screen" id="screen-ch2">
+<div class="chapter-nav"><button class="btn btn-back" onclick="showScreen('journey')">← Te Ara</button> <span class="chapter-tag">Chapter 2 of 5</span></div>
+<h1 class="chapter-title">Ko Tāwhaki</h1>
+<p class="chapter-subtitle">The Ancestor</p>
+<div class="chapter-body glass-dark">
+<p>Tāwhaki is the dynamic narrative that foregrounds the universal storyline: <em>in pursuit of knowledge</em>.</p>
+<p>Tāwhaki sits in the cosmos period - a time where there was no esoteric knowledge on earth. This is not a story set in the world as we know it. It is set in the time of formation, when the shape of things was still being determined and the boundaries between the earthly and the celestial were still being drawn.</p>
+<p>In this time, Tāwhaki sets about completing life-daring tasks while searching for his father's remains. His journey is not simply physical - it is a journey of transformation. Led by the wisdom of his <strong>taua</strong> (grandmother) and female relatives, Tāwhaki is tested through the heavens, undertaking new knowledge and missions, enabling him to ascend ki kā rakituataka of the heavens.</p>
+<div class="te-reo-block">
+<div class="te-reo">Taua</div>
+<div class="translation">Grandmother - the elder who guides Tāwhaki's journey with wisdom and direction</div>
+</div>
+</div>
+<div class="reveal-grid">
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(27,73,101,0.6);">🌌</div>
+<h4>The Cosmos Period</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>The cosmos period (Te Wā o te Kore) is the time before the world as we know it was fully formed. It is the era of potential, of becoming. Knowledge existed, but not yet on earth. The baskets of knowledge had not yet been brought down from the heavens.</p>
+<p>Tāwhaki's story sits in this formative time - which is why his pursuit of knowledge has such foundational significance. He is not simply learning - he is helping to bring knowledge into existence for those who will follow.</p>
+</div>
+</div>
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(45,106,79,0.6);">👵</div>
+<h4>The Role of Women</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>A detail worth pausing on: Tāwhaki's journey is guided by the wisdom of his taua and his female relatives. The knowledge-seeker does not journey alone, and he does not journey without the counsel of women. This is not incidental - it is structural to the narrative.</p>
+<p>In Te Ao Māori, the role of women in carrying, protecting, and transmitting knowledge is foundational. Tāwhaki's ascent would not have been possible without the guidance he received.</p>
+</div>
+</div>
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(139,37,0,0.4);">🔥</div>
+<h4>The Search for His Father</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>Tāwhaki's journey is driven by a deeply personal purpose: the search for his father's remains. This is not an abstract intellectual quest. It is an act of devotion, of obligation to whakapapa. The pursuit of knowledge and the honouring of ancestors are intertwined - one does not happen without the other.</p>
+<p>This connection between knowledge and whakapapa is central to understanding why the narrative was chosen to ground our learning platforms.</p>
+</div>
+</div>
+<div class="reveal-card" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(212,168,67,0.3);">⚡</div>
+<h4>Tāwhaki on Campus</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<p>You may already have encountered Tāwhaki on campus without knowing it. The identity pou (carved post) Tāwhaki stands as a visible marker of this narrative within the University's physical spaces.</p>
+<p>The pūrākau is already present in architecture, lecture theatres, and halls across Ōtākou Whakaihu Waka. The digital learning environment is simply the next space where the narrative finds its expression.</p>
+</div>
+</div>
+</div>
+<div class="reflection-panel">
+<h4>💭 Pause and Reflect</h4>
+<p>Tāwhaki's journey is guided by his taua and female relatives. Think about your own learning journey. Who are the people - mentors, family, teachers, colleagues - who have guided you toward knowledge you couldn't have found alone?</p>
+<textarea class="reflection-textarea" id="reflect-ch2" placeholder="Your thoughts are saved privately on this device only." oninput="saveReflection('ch2', this.value)"></textarea>
+<div class="reflection-saved" id="saved-ch2">Saved to this device</div>
+</div>
+<div class="chapter-footer"><button class="btn btn-back" onclick="showScreen('ch1')">← Te Tīmatanga</button> <button class="btn btn-primary" onclick="showScreen('ch3')">Te Pikinga →</button></div>
+</div>
+<!-- ============ CHAPTER 3: TE PIKINGA ============ -->
+<div class="screen" id="screen-ch3">
+<div class="chapter-nav"><button class="btn btn-back" onclick="showScreen('journey')">← Te Ara</button> <span class="chapter-tag">Chapter 3 of 5</span></div>
+<h1 class="chapter-title">Te Pikinga</h1>
+<p class="chapter-subtitle">The Ascent</p>
+<div class="chapter-body glass-dark">
+<p>Guided by the wisdom of his taua, Tāwhaki ascends through the heavens. This is the heart of the narrative - the journey upward, through layers of challenge and transformation, in pursuit of the knowledge that does not yet exist on earth.</p>
+<p>The ascent is not a single leap. It is a progression through stages, each bringing new tests, new knowledge, and new responsibilities. Tāwhaki does not simply arrive at understanding - he earns it through perseverance, courage, and the guidance of those who came before him.</p>
+<p>Click each stage below to trace the journey upward.</p>
+</div>
+<div class="timeline">
+<div class="timeline-item active" onclick="toggleTimeline(this)">
+<div class="timeline-marker"></div>
+<div class="timeline-card">
+<h4>Te Tīmatanga o te Haerenga</h4>
+<div class="timeline-te-reo">The Beginning of the Journey</div>
+<div class="timeline-card-body">
+<p>Tāwhaki begins on earth, in the world of Te Ao Mārama - the world of light and life. But there is knowledge that cannot be found here. The three baskets of knowledge exist only in the heavens, and to reach them, Tāwhaki must leave the familiar behind.</p>
+<p>His taua provides the wisdom and direction he needs. Without her counsel, the path upward would remain hidden.</p>
+</div>
+</div>
+</div>
+<div class="timeline-item" onclick="toggleTimeline(this)">
+<div class="timeline-marker"></div>
+<div class="timeline-card">
+<h4>Te Whakamātautau Tuatahi</h4>
+<div class="timeline-te-reo">The First Test</div>
+<div class="timeline-card-body">
+<p>The heavens do not open easily. Tāwhaki faces his first tests - challenges that require not brute force but wisdom, patience, and the humility to listen. These tests are not punishments; they are preparations. Each one shapes him for what lies above.</p>
+</div>
+</div>
+</div>
+<div class="timeline-item" onclick="toggleTimeline(this)">
+<div class="timeline-marker"></div>
+<div class="timeline-card">
+<h4>Kā Rakiruataka</h4>
+<div class="timeline-te-reo">Through the Layers of Heaven</div>
+<div class="timeline-card-body">
+<p>Tāwhaki ascends ki kā rakituataka of the heavens - through multiple celestial layers, each one bringing new knowledge and new missions. The ascent is not just physical movement upward; it is a deepening of understanding at every level. Each layer transforms the knowledge-seeker.</p>
+</div>
+</div>
+</div>
+<div class="timeline-item" onclick="toggleTimeline(this)">
+<div class="timeline-marker"></div>
+<div class="timeline-card">
+<h4>Te Tūpono ki te Mātauraka</h4>
+<div class="timeline-te-reo">The Encounter with Knowledge</div>
+<div class="timeline-card-body">
+<p>At the summit of the ascent, Tāwhaki encounters ngā kete o te wānaka - the three baskets of knowledge. This is not a treasure to be seized. It is knowledge to be carried, shared, and cared for. The responsibility of carrying knowledge is as significant as the act of attaining it.</p>
+</div>
+</div>
+</div>
+<div class="timeline-item" onclick="toggleTimeline(this)">
+<div class="timeline-marker"></div>
+<div class="timeline-card">
+<h4>Te Hekenga</h4>
+<div class="timeline-te-reo">The Descent - Bringing Knowledge Back</div>
+<div class="timeline-card-body">
+<p>The journey does not end with attainment. Tāwhaki must bring the knowledge back - down from the heavens, back to the world of Te Ao Mārama, so that it can serve those who need it. Knowledge kept in the heavens serves no one. Knowledge carried back and shared is the fulfilment of the journey.</p>
+<p>This is the arc: seek, ascend, attain, return, share. It is the arc of all learning.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="reflection-panel">
+<h4>💭 Pause and Reflect</h4>
+<p>Tāwhaki's ascent was not a straight line. It involved tests, guidance, and transformation at every stage. Think about a time in your own life when you pursued knowledge that felt just beyond your reach. What did the ascent require of you?</p>
+<textarea class="reflection-textarea" id="reflect-ch3" placeholder="Your thoughts are saved privately on this device only." oninput="saveReflection('ch3', this.value)"></textarea>
+<div class="reflection-saved" id="saved-ch3">Saved to this device</div>
+</div>
+<div class="chapter-footer"><button class="btn btn-back" onclick="showScreen('ch2')">← Ko Tāwhaki</button> <button class="btn btn-primary" onclick="showScreen('ch4')">Ngā Kete e Toru →</button></div>
+</div>
+<!-- ============ CHAPTER 4: NGĀ KETE E TORU ============ -->
+<div class="screen" id="screen-ch4">
+<div class="chapter-nav"><button class="btn btn-back" onclick="showScreen('journey')">← Te Ara</button> <span class="chapter-tag">Chapter 4 of 5</span></div>
+<h1 class="chapter-title">Ngā Kete e Toru</h1>
+<p class="chapter-subtitle">The Three Baskets of Knowledge</p>
+<div class="chapter-body glass-dark">
+<p>At the heart of Tāwhaki's journey are ngā kete o te wānaka - the three baskets of knowledge. These are not simply containers. They represent the totality of human understanding, organised into three domains that together encompass everything worth knowing.</p>
+<p>Each basket holds a different kind of knowledge, and each is as important as the others. Together, they reflect a worldview in which arts and sciences, ritual and strategy, emotion and intellect are not separate disciplines but interconnected parts of a whole.</p>
+<p>Explore each basket below, then test your understanding.</p>
+</div>
+<div class="reveal-grid">
+<div class="reveal-card" style="grid-column: 1 / -1;" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(95,168,211,0.3);">🎨</div>
+<h4>Te Kete Aronui</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<div class="te-reo-block">
+<div class="te-reo">Te Kete Aronui</div>
+<div class="translation">The basket of knowledge of aroha, peace, arts, and crafts</div>
+</div>
+<p>Te Kete Aronui holds the knowledge of the humanities, philosophy, and observation of the environment. It encompasses aroha (love, empathy), the arts, creative expression, and the understanding that comes from looking at the world with care and attention.</p>
+<p>This is the basket of beauty, connection, and the knowledge that sustains relationships between people and between people and their environment.</p>
+</div>
+</div>
+<div class="reveal-card" style="grid-column: 1 / -1;" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(139,37,0,0.3);">🔮</div>
+<h4>Te Kete Tuauri</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<div class="te-reo-block">
+<div class="te-reo">Te Kete Tuauri</div>
+<div class="translation">The basket of ritual, memory, prayer, and whakapapa</div>
+</div>
+<p>Te Kete Tuauri holds the sacred knowledge - karakia (prayer and incantation), whakapapa (genealogy), and the rituals that maintain the spiritual and genealogical connections between past, present, and future.</p>
+<p>This is the basket of memory, identity, and continuity. It holds the knowledge of who we are, where we come from, and the obligations we carry to those who came before us and those who will follow.</p>
+</div>
+</div>
+<div class="reveal-card" style="grid-column: 1 / -1;" onclick="toggleReveal(this)">
+<div class="reveal-card-header">
+<div class="reveal-card-icon" style="background: rgba(45,106,79,0.6);">⚙️</div>
+<h4>Te Kete Tuatea</h4>
+<span class="expand-icon">▼</span></div>
+<div class="reveal-card-body">
+<div class="te-reo-block">
+<div class="te-reo">Te Kete Tuatea</div>
+<div class="translation">The basket of ancestral knowledge, strategy, and applied knowledge</div>
+</div>
+<p>Te Kete Tuatea holds the knowledge of agriculture, warfare, craft, and strategy - the practical and applied knowledge that enables communities to sustain themselves, to plan, and to act decisively.</p>
+<p>This is the basket of doing - of turning understanding into action, of applying knowledge to the challenges of the real world.</p>
+</div>
+</div>
+</div>
+<!-- Drag and Drop Activity -->
+<div class="dnd-section">
+<h3 style="font-size: 18px; font-weight: bold; margin-bottom: 8px;">Match the Knowledge</h3>
+<p class="dnd-instruction">Drag each description to its correct basket.</p>
+<div class="dnd-container">
+<div class="dnd-sources" id="dndSources">
+<div class="dnd-item" draggable="true" data-answer="tuauri" id="drag-1">Karakia, whakapapa, and sacred rituals</div>
+<div class="dnd-item" draggable="true" data-answer="aronui" id="drag-2">Arts, aroha, and creative expression</div>
+<div class="dnd-item" draggable="true" data-answer="tuatea" id="drag-3">Strategy, agriculture, and applied craft</div>
+</div>
+<div class="dnd-targets">
+<div class="dnd-target" data-basket="aronui" id="target-aronui"><span class="dnd-target-label">Te Kete Aronui</span></div>
+<div class="dnd-target" data-basket="tuauri" id="target-tuauri"><span class="dnd-target-label">Te Kete Tuauri</span></div>
+<div class="dnd-target" data-basket="tuatea" id="target-tuatea"><span class="dnd-target-label">Te Kete Tuatea</span></div>
+</div>
+</div>
+<div class="dnd-result" id="dndResult"></div>
+</div>
+<div class="reflection-panel">
+<h4>💭 Pause and Reflect</h4>
+<p>The three baskets suggest that knowledge is not one thing - it is creative, spiritual, and practical all at once. Think about your own discipline or field of work. Which basket does it sit most naturally within? Does it touch all three?</p>
+<textarea class="reflection-textarea" id="reflect-ch4" placeholder="Your thoughts are saved privately on this device only." oninput="saveReflection('ch4', this.value)"></textarea>
+<div class="reflection-saved" id="saved-ch4">Saved to this device</div>
+</div>
+<div class="chapter-footer"><button class="btn btn-back" onclick="showScreen('ch3')">← Te Pikinga</button> <button class="btn btn-primary" onclick="showScreen('ch5')">Ko Aoroa, Ko Aonui →</button></div>
+</div>
+<!-- ============ CHAPTER 5: KO AOROA, KO AONUI ============ -->
+<div class="screen" id="screen-ch5">
+<div class="chapter-nav"><button class="btn btn-back" onclick="showScreen('journey')">← Te Ara</button> <span class="chapter-tag">Chapter 5 of 5</span></div>
+<h1 class="chapter-title">Ko Aoroa, Ko Aonui</h1>
+<p class="chapter-subtitle">The Names We Carry</p>
+<div class="chapter-body glass-dark">
+<p>The names Aoroa and Aonui were gifted by Māori staff in the Office of the Deputy Vice-Chancellor (Māori). They were not chosen from a list, not selected by committee, and not designed by a branding agency. They were gifted - an act of generosity and trust that carries its own weight.</p>
+<p>Tāwhaki's ancestors, Aonui and Aoroa, are formations of natural cloud that illuminate the early world of cosmology. These entities provide the philosophical grounding for our digital learning platforms.</p>
+</div>
+<div class="cloud-visual">
+<div class="cloud-card aonui">
+<div class="cloud-icon">🌤️</div>
+<h4>Aonui</h4>
+<div class="cloud-alignment">The Student Portal</div>
+<p>Aonui aligns with Te Ao Mārama fully realised - life lived openly, relationally, and confidently. It is the space where learners encounter knowledge, see themselves reflected, and move confidently in the wider learning world.</p>
+</div>
+<div class="cloud-card aoroa">
+<div class="cloud-icon">🌅</div>
+<h4>Aoroa</h4>
+<div class="cloud-alignment">The Learning Environment</div>
+<p>Aoroa aligns with the long arc of whakapapa - knowledge, values, and responsibilities carried across generations. It represents continuity, longevity, and stewardship across time. It holds the structure and pedagogical intent of learning.</p>
+</div>
+<div class="cloud-together">
+<p>Together, they reflect a balance: <strong>expansion into the world</strong> (Aonui) while remaining <strong>anchored in long-term responsibility</strong> (Aoroa). One looks outward; the other looks through time. Every time you log in to either platform, you step into this balance.</p>
+</div>
+</div>
+<div class="chapter-body glass-dark" style="margin-top: 24px;">
+<p>Understanding these names changes what it means to use the platforms. Aoroa is not just a learning management system. It is a name that carries the weight of whakapapa, the arc of intergenerational knowledge, and the responsibility to steward learning with care. Aonui is not just a student portal. It is the space of confident, relational engagement with the world.</p>
+<p>These names are an invitation. An invitation to see the digital spaces you use every day not as generic tools, but as places grounded in the traditions and values of the people whose land this University sits upon.</p>
+</div>
+<div class="karakia-panel">
+<h4>Te Karakia a Ōtākou Whakaihu Waka</h4>
+<div class="karakia-lines">
+<div class="te-reo-line">Tau mai te mauri</div>
+<div class="te-reo-line">Te mauri tū</div>
+<div class="te-reo-line">Te mauri ora</div>
+<div class="te-reo-line">Te mauri o tēnei kaupapa</div>
+<div class="te-reo-line">e whakaū nei i kā uara ki Ōtākou Whakaihu Waka</div>
+<div class="te-reo-line">Te mana</div>
+<div class="te-reo-line">Te tapu</div>
+<div class="te-reo-line">Te whakapapa</div>
+<div class="te-reo-line">me te mauri</div>
+<div class="te-reo-line">Puritia kia ū, puritia kia mau</div>
+<div class="te-reo-line">Haumi e</div>
+<div class="te-reo-line">Hui e</div>
+<div class="te-reo-line">Tāiki e</div>
+</div>
+<div class="karakia-translation">
+<div class="eng-line">Let the mauri settle</div>
+<div class="eng-line">The mauri that stands firm</div>
+<div class="eng-line">The mauri of wellbeing</div>
+<div class="eng-line">The mauri of this purpose</div>
+<div class="eng-line">affirming the values at the University of Otago</div>
+<div class="eng-line">Mana</div>
+<div class="eng-line">Tapu</div>
+<div class="eng-line">Whakapapa</div>
+<div class="eng-line">and mauri</div>
+<div class="eng-line">Hold fast, hold firmly</div>
+<div class="eng-line">Let us be united</div>
+<div class="eng-line">Let us come together</div>
+<div class="eng-line">It is complete</div>
+</div>
+</div>
+<div class="reflection-panel">
+<h4>💭 Pause and Reflect</h4>
+<p>The karakia above affirms four values: mana, tapu, whakapapa, and mauri. These are the values the University holds at its centre. How do you see these values showing up - or not showing up - in the digital spaces you use for teaching and learning?</p>
+<textarea class="reflection-textarea" id="reflect-ch5" placeholder="Your thoughts are saved privately on this device only." oninput="saveReflection('ch5', this.value)"></textarea>
+<div class="reflection-saved" id="saved-ch5">Saved to this device</div>
+</div>
+<div class="chapter-footer"><button class="btn btn-back" onclick="showScreen('ch4')">← Ngā Kete e Toru</button> <button class="btn btn-primary" onclick="showScreen('complete')">Complete the Journey →</button></div>
+</div>
+<!-- ============ COMPLETION SCREEN ============ -->
+<div class="screen" id="screen-complete">
+<div class="glass completion-content">
+<div class="completion-icon">✦</div>
+<h1 class="completion-title">Ka pai tō mahi</h1>
+<p class="completion-subtitle">Well done on your journey</p>
+<div class="completion-message">
+<p>You have walked through the Kāi Tahu narrative of Tāwhaki, explored the three baskets of knowledge, and encountered the stories behind the names Aoroa and Aonui. These names are now more than words on a screen. They carry whakapapa, they carry responsibility, and they carry an invitation to see our digital learning environment as a place grounded in the traditions of mana whenua.</p>
+<p style="margin-top: 16px; font-style: italic; color: rgba(255,255,255,0.6);">Nō reira e hika mā, have fun engaging in our digital platforms, and deepening your understanding in the feats of Tāwhaki.</p>
+<p style="margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4);">Tāwhaki ki te raki, Tāwhaki ki te whenua, hai konā mai.</p>
+</div>
+<div class="continue-learning-header">Continue Your Learning</div>
+<div class="course-links">
+<div class="course-icon" style="background: rgba(45,106,79,0.3);">🌱</div>
+<div class="course-info">
+<div class="course-te-reo">Te Whakapapa</div>
+<h4>What is Whakapapa?</h4>
+<p>Explore the concept of whakapapa - genealogy, connection, and identity in Te Ao Māori</p>
+</div>
+<button class="btn-course" onclick="void(0)"><span class="course-arrow">→</span> </button>
+<div class="course-icon" style="background: rgba(27,73,101,0.3);">🌏</div>
+<div class="course-info">
+<div class="course-te-reo">Papatūānuku rāua ko Rakinui</div>
+<h4>Papatūānuku and Ranginui</h4>
+<p>The story of the Earth Mother and the Sky Father - the separation that brought light to the world</p>
+</div>
+<button class="btn-course" onclick="void(0)"><span class="course-arrow">→</span> </button>
+<div class="course-icon" style="background: rgba(212,168,67,0.3);">🤝</div>
+<div class="course-info">
+<div class="course-te-reo">Te Mihi</div>
+<h4>How to Recite a Mihi</h4>
+<p>Learn to build and deliver your own mihi - a personal introduction grounded in your identity and connections</p>
+</div>
+<button class="btn-course" onclick="void(0)"><span class="course-arrow">→</span> </button>
+<div class="course-icon" style="background: rgba(139,37,0,0.3);">🏛️</div>
+<div class="course-info">
+<div class="course-te-reo">Te Mihi Whakatau</div>
+<h4>How to Run a Mihi Whakatau</h4>
+<p>A practical guide to planning and running a mihi whakatau - the formal welcome used in professional and academic settings</p>
+</div>
+<button class="btn-course" onclick="void(0)"><span class="course-arrow">→</span> </button>
+<div class="course-icon" style="background: rgba(74,144,217,0.3);">🙏</div>
+<div class="course-info">
+<div class="course-te-reo">Te Karakia</div>
+<h4>What is a Karakia?</h4>
+<p>Understanding karakia - its purpose, its practice, and an introduction to the karakia of Ōtākou Whakaihu Waka</p>
+</div>
+<button class="btn-course" onclick="void(0)"><span class="course-arrow">→</span> </button></div>
+<button class="btn btn-secondary" style="margin-top: 8px;" onclick="showScreen('journey')"> ← Return to Te Ara </button></div>
+</div>
+</div>
+<p><script>
+    // === STATE ===
+    const STORAGE_KEY = 'te-ara-matauraka-aoroa';
+    let state = loadState();
+
+    function loadState() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : { visited: [], reflections: {} };
+        } catch(e) {
+            return { visited: [], reflections: {} };
+        }
+    }
+
+    function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    }
+
+    // === STARS ===
+    function createStars() {
+        const container = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+            star.style.animationDelay = Math.random() * 4 + 's';
+            star.style.width = star.style.height = (1 + Math.random() * 2) + 'px';
+            container.appendChild(star);
+        }
+    }
+    createStars();
+
+    // === SCREEN NAVIGATION ===
+    const bgPhases = {
+        'welcome': 'phase-welcome',
+        'journey': 'phase-journey',
+        'ch1': 'phase-ch1',
+        'ch2': 'phase-ch2',
+        'ch3': 'phase-ch3',
+        'ch4': 'phase-ch4',
+        'ch5': 'phase-ch5',
+        'complete': 'phase-complete'
+    };
+
+    function showScreen(id) {
+        // Hide all
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+
+        // Show target
+        const screen = document.getElementById('screen-' + id);
+        if (screen) {
+            screen.classList.add('active');
+            screen.style.animation = 'none';
+            screen.offsetHeight; // trigger reflow
+            screen.style.animation = '';
+        }
+
+        // Update background
+        const bg = document.getElementById('bgLayer');
+        bg.className = 'bg-layer ' + (bgPhases[id] || 'phase-welcome');
+
+        // Mark visited
+        if (id.startsWith('ch') && !state.visited.includes(id)) {
+            state.visited.push(id);
+            saveState();
+        }
+
+        // Update journey map
+        updateJourneyMap();
+
+        // Load reflections
+        if (id.startsWith('ch')) {
+            const textarea = document.getElementById('reflect-' + id);
+            if (textarea && state.reflections[id]) {
+                textarea.value = state.reflections[id];
+            }
+        }
+
+        // Check completion
+        if (state.visited.length >= 5 && id === 'journey') {
+            // All chapters visited
+        }
+
+        window.scrollTo(0, 0);
+    }
+
+    function updateJourneyMap() {
+        const chapters = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
+        let visitedCount = 0;
+
+        chapters.forEach(ch => {
+            const node = document.getElementById('node-' + ch);
+            const status = document.getElementById('status-' + ch);
+            if (state.visited.includes(ch)) {
+                node.classList.add('visited');
+                status.textContent = '✓';
+                visitedCount++;
+            }
+        });
+
+        const progressText = document.getElementById('progressText');
+        const progressFill = document.getElementById('progressFill');
+        if (progressText) progressText.textContent = visitedCount + ' of 5 chapters explored';
+        if (progressFill) progressFill.style.width = (visitedCount / 5 * 100) + '%';
+    }
+
+    // === REVEAL CARDS ===
+    function toggleReveal(card) {
+        const wasExpanded = card.classList.contains('expanded');
+
+        // Close siblings
+        card.parentElement.querySelectorAll('.reveal-card').forEach(c => {
+            c.classList.remove('expanded');
+        });
+
+        if (!wasExpanded) {
+            card.classList.add('expanded');
+        }
+    }
+
+    // === TIMELINE ===
+    function toggleTimeline(item) {
+        const wasActive = item.classList.contains('active');
+
+        item.parentElement.querySelectorAll('.timeline-item').forEach(i => {
+            i.classList.remove('active');
+        });
+
+        if (!wasActive) {
+            item.classList.add('active');
+        }
+    }
+
+    // === REFLECTIONS ===
+    let reflectionTimeout;
+    function saveReflection(chapter, value) {
+        state.reflections[chapter] = value;
+
+        clearTimeout(reflectionTimeout);
+        reflectionTimeout = setTimeout(() => {
+            saveState();
+            const indicator = document.getElementById('saved-' + chapter);
+            if (indicator) {
+                indicator.classList.add('visible');
+                setTimeout(() => indicator.classList.remove('visible'), 2000);
+            }
+        }, 500);
+    }
+
+    // === DRAG AND DROP ===
+    let draggedItem = null;
+    let correctCount = 0;
+
+    document.querySelectorAll('.dnd-item').forEach(item => {
+        item.addEventListener('dragstart', e => {
+            draggedItem = item;
+            item.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+        });
+
+        item.addEventListener('dragend', () => {
+            item.style.opacity = '1';
+            draggedItem = null;
+        });
+
+        // Touch support
+        item.addEventListener('touchstart', e => {
+            draggedItem = item;
+            item.style.opacity = '0.7';
+        }, { passive: true });
+
+        item.addEventListener('touchend', e => {
+            if (!draggedItem) return;
+
+            const touch = e.changedTouches[0];
+            const target = document.elementFromPoint(touch.clientX, touch.clientY);
+            const dropTarget = target?.closest('.dnd-target');
+
+            if (dropTarget && !dropTarget.classList.contains('correct')) {
+                handleDrop(dropTarget);
+            }
+
+            draggedItem.style.opacity = '1';
+            draggedItem = null;
+        });
+    });
+
+    document.querySelectorAll('.dnd-target').forEach(target => {
+        target.addEventListener('dragover', e => {
+            e.preventDefault();
+            if (!target.classList.contains('correct')) {
+                target.classList.add('drag-over');
+            }
+        });
+
+        target.addEventListener('dragleave', () => {
+            target.classList.remove('drag-over');
+        });
+
+        target.addEventListener('drop', e => {
+            e.preventDefault();
+            target.classList.remove('drag-over');
+            handleDrop(target);
+        });
+    });
+
+    function handleDrop(target) {
+        if (!draggedItem || target.classList.contains('correct')) return;
+
+        const answer = draggedItem.dataset.answer;
+        const basket = target.dataset.basket;
+
+        if (answer === basket) {
+            target.classList.add('correct');
+            target.querySelector('.dnd-target-label').textContent =
+                target.querySelector('.dnd-target-label').textContent + ' ✓ ' + draggedItem.textContent.trim();
+            draggedItem.classList.add('placed');
+            correctCount++;
+
+            if (correctCount >= 3) {
+                const result = document.getElementById('dndResult');
+                result.className = 'dnd-result show success';
+                result.textContent = 'Ka pai! You matched all three baskets correctly. Each holds a different kind of knowledge, and together they encompass the totality of understanding.';
+            }
+        } else {
+            target.classList.add('incorrect');
+            setTimeout(() => target.classList.remove('incorrect'), 500);
+        }
+    }
+
+    // === INIT ===
+    updateJourneyMap();
+</script></p></body></html>
