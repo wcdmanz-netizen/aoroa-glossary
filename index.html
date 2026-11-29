@@ -55,7 +55,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
 <main class="wrap">
   <div class="search">
     <label for="q" style="position:absolute;left:-9999px">Search the glossary</label>
-    <input id="q" type="search" placeholder="Search, e.g. kaupapa or Country" autocomplete="off">
+    <input id="q" type="search" placeholder="Search, e.g. kaupapa or karakia" autocomplete="off">
     <div class="chips" id="chips"></div>
   </div>
   <div id="list"></div>
@@ -79,50 +79,170 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
 </main>
 
 <script id="data" type="application/json">
-{"updated":"29 November 2026",
-"groups":[
-{"id":"ideas","name":"Ideas and values","note":"The concepts that shaped how we built Aoroa.",
-"terms":[
-["Kaupapa","","A shared purpose or set of principles. The way a group does things, together.","In the talk: everything is a token gesture until it becomes kaupapa."],
-["Whanaungatanga","","Relationships, kinship and a sense of belonging, built through shared experience.","How we approached change: whanaungatanga is measured in cups of tea."],
-["Kanohi ki te kanohi","","Face to face. Meeting in person, so you can see each other.","650+ face-to-face meetings with staff across 90 departments."],
-["Karakia","","A prayer or incantation, often used to open or close a gathering and set its intent.","We open with one karakia, done properly."],
-["Kaumātua","","An elder, respected for their knowledge and often the one who leads karakia and formal speaking.",""],
-["Mana","","Standing, authority and prestige, held by a person or group and recognised by others.","Repeating a kaumātua's karakia at every session can start to take away from their mana."],
-["Mihi","","A greeting or acknowledgement, often a short speech of welcome.","Aoroa templates leave room for karakia and mihi."],
-["Te ao Māori","","The Māori world, including its worldview, values and ways of knowing.",""],
-["Te reo Māori","","The Māori language, an official language of Aotearoa New Zealand.","Aoroa's homepage and top-level navigation put te reo Māori first."]
-]},
-{"id":"place","name":"People, place and story","note":"Where Aoroa and its name come from.",
-"terms":[
-["Aoroa","","“The long world” or “enduring realm”. The name Māori staff gifted to Ōtākou Whakaihu Waka's learning environment (Brightspace).","Learning isn't temporary or transactional."],
-["Ōtākou Whakaihu Waka","","Our university's te reo Māori name, composed by mana whenua. Whakaihu waka is the bow of a canoe that cuts through the ocean, leaving a wake for others to follow.","Ōtākou is the harbour channel near Dunedin, a two-way current that has always brought life to and from the region."],
-["Tāwhaki","","An ancestor in Māori tradition who climbs to the heavens to bring back the baskets of knowledge for his people.","The story behind the name Aoroa, as told by Kāi Tahu."],
-["Kete","","A woven basket. In Tāwhaki's story, the baskets of knowledge (ngā kete o te wānanga).",""],
-["Māori","","The Indigenous people of Aotearoa New Zealand.",""],
-["Aotearoa","","The Māori name for New Zealand.",""],
-["Iwi","","A tribe; the largest grouping of Māori society, based on shared ancestry.",""],
-["Kāi Tahu","","The principal iwi of most of the South Island, including Ōtepoti Dunedin, home of Ōtākou Whakaihu Waka. Also spelt Ngāi Tahu.","David is Kāi Tahu."],
-["Mana whenua","","The iwi or hapū (sub-tribe) with customary authority over a particular area of land.","For Ōtākou Whakaihu Waka, that's Kāi Tahu."],
-["Te Tiriti o Waitangi","","The Treaty of Waitangi, signed in 1840 between the British Crown and many Māori chiefs. It is the basis for partnership between Māori and the Crown today.","One reason partnership has a formal footing in Aotearoa."]
-]},
-{"id":"aoroa","name":"On the Aoroa screens","note":"Words you'll see in our screenshots.",
-"terms":[
-["Taunaki","","Support.","A homepage link: Taunaki | Support."],
-["Āwhina","","Help or assistance.","Āwhina | Aoroa Help."],
-["Kia ora","","Hello, thanks, or best wishes. An everyday greeting.",""],
-["Pātai","","Question(s).","Our closing slide: Pātai / questions."]
-]},
-{"id":"oz","name":"Here in Australia","note":"Terms we use about the place we're meeting in.",
-"terms":[
-["Country","","For Aboriginal and Torres Strait Islander peoples, Country means land, waters, sky and kin, and the responsibilities that connect them.",""],
-["Acknowledgement of Country","","A statement of respect for the Traditional Custodians of the land, which anyone can give. (A Welcome to Country is different: only Traditional Custodians give it.)","How David opens the talk."],
-["Traditional Custodians","","The Aboriginal or Torres Strait Islander people whose land and waters a place is on. Also called Traditional Owners.",""],
-["Meanjin","","A name for the place now called Brisbane.",""],
-["Turrbal and Yuggera peoples","","Traditional Custodians of the Brisbane area. Yuggera is also spelt Jagera or Yagara.",""],
-["Connecting with Country / Designing with Country","","Australian frameworks, from the NSW Government Architect, for starting architecture and planning from Aboriginal relationships with place.","If a building should reflect the land it stands on, why not a digital campus?"]
-]}
-]}
+{
+"updated": "30 November 2026",
+"groups": [
+{
+"id": "ideas",
+"name": "Ideas and values",
+"note": "The concepts that shaped how we built Aoroa.",
+"terms": [
+[
+"Kaupapa",
+"",
+"A shared purpose or set of principles. The way a group does things, together.",
+"In the talk: everything is a token gesture until it becomes kaupapa."
+],
+[
+"Whanaungatanga",
+"",
+"Relationships, kinship and a sense of belonging, built through shared experience.",
+"How we approached change: whanaungatanga is measured in cups of tea."
+],
+[
+"Kanohi ki te kanohi",
+"",
+"Face to face. Meeting in person, so you can see each other.",
+"650+ face-to-face meetings with staff across 90 departments."
+],
+[
+"Karakia",
+"",
+"A prayer or incantation, often used to open or close a gathering and set its intent.",
+"We open with one karakia, done properly."
+],
+[
+"Kaumātua",
+"",
+"An elder, respected for their knowledge and often the one who leads karakia and formal speaking.",
+""
+],
+[
+"Mana",
+"",
+"Standing, authority and prestige, held by a person or group and recognised by others.",
+"Repeating a kaumātua's karakia at every session can start to take away from their mana."
+],
+[
+"Mihi",
+"",
+"A greeting or acknowledgement, often a short speech of welcome.",
+"Aoroa templates leave room for karakia and mihi."
+],
+[
+"Te ao Māori",
+"",
+"The Māori world, including its worldview, values and ways of knowing.",
+""
+],
+[
+"Te reo Māori",
+"",
+"The Māori language, an official language of Aotearoa New Zealand.",
+"Aoroa's homepage and top-level navigation put te reo Māori first."
+]
+]
+},
+{
+"id": "place",
+"name": "People, place and story",
+"note": "Where Aoroa and its name come from.",
+"terms": [
+[
+"Aoroa",
+"",
+"“The long world” or “enduring realm”. The name Māori staff gifted to Ōtākou Whakaihu Waka's learning environment (Brightspace).",
+"Learning isn't temporary or transactional."
+],
+[
+"Ōtākou Whakaihu Waka",
+"",
+"Our university's te reo Māori name, composed by mana whenua. Whakaihu waka is the bow of a canoe that cuts through the ocean, leaving a wake for others to follow.",
+"Ōtākou is the harbour channel near Dunedin, a two-way current that has always brought life to and from the region."
+],
+[
+"Tāwhaki",
+"",
+"An ancestor in Māori tradition who climbs to the heavens to bring back the baskets of knowledge for his people.",
+"The story behind the name Aoroa, as told by Kāi Tahu."
+],
+[
+"Kete",
+"",
+"A woven basket. In Tāwhaki's story, the baskets of knowledge (ngā kete o te wānanga).",
+""
+],
+[
+"Māori",
+"",
+"The Indigenous people of Aotearoa New Zealand.",
+""
+],
+[
+"Aotearoa",
+"",
+"The Māori name for New Zealand.",
+""
+],
+[
+"Iwi",
+"",
+"A tribe; the largest grouping of Māori society, based on shared ancestry.",
+""
+],
+[
+"Kāi Tahu",
+"",
+"The principal iwi of most of the South Island, including Ōtepoti Dunedin, home of Ōtākou Whakaihu Waka. Also spelt Ngāi Tahu.",
+"David is Kāi Tahu."
+],
+[
+"Mana whenua",
+"",
+"The iwi or hapū (sub-tribe) with customary authority over a particular area of land.",
+"For Ōtākou Whakaihu Waka, that's Kāi Tahu."
+],
+[
+"Te Tiriti o Waitangi",
+"",
+"The Treaty of Waitangi, signed in 1840 between the British Crown and many Māori chiefs. It is the basis for partnership between Māori and the Crown today.",
+"One reason partnership has a formal footing in Aotearoa."
+]
+]
+},
+{
+"id": "aoroa",
+"name": "On the Aoroa screens",
+"note": "Words you'll see in our screenshots.",
+"terms": [
+[
+"Taunaki",
+"",
+"Support.",
+"A homepage link: Taunaki | Support."
+],
+[
+"Āwhina",
+"",
+"Help or assistance.",
+"Āwhina | Aoroa Help."
+],
+[
+"Kia ora",
+"",
+"Hello, thanks, or best wishes. An everyday greeting.",
+""
+],
+[
+"Pātai",
+"",
+"Question(s).",
+"Our closing slide: Pātai / questions."
+]
+]
+}
+]
+}
 </script>
 <script>
 {
