@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza and Personas: words from our talk</title>
+<style>
+/*
+VOICE: calm, warm, institutional; a companion glanced at mid-talk.
+IDEA: a printed conference handout from Ōtākou Whakaihu Waka.
+PICTURE: St Andrew's Blue masthead with a Gold Rush rule; terms set like a printed glossary.
+COLOUR and TYPE: brand palette (Ōrangitea #060d87, Rere Tārewa Kōura #f4b142, Rei #fbf9ed, Pukepoto #000044); Georgia + Arial, the brand's sanctioned fallbacks for Wickliffe.
+LAYOUT: one column for phones; search first, then grouped terms.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9ed,#000044);--ink:light-dark(#000000,#fbf9ed);--muted:light-dark(#3d3f55,#daebfc);
+--blue:#060d87;--gold:#f4b142;--head:light-dark(#060d87,#f4b142);--card:light-dark(#ffffff,#060d87);--line:light-dark(#daebfc,#1b2399)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,18px) clamp(24px,4vw,40px);border-bottom:8px solid var(--gold)}
+.hero .inst{margin:0 0 18px;font-size:15px;color:var(--gold);font-weight:700}
+.hero h1{font:400 clamp(34px,7vw,52px)/1.05 Georgia,serif;margin:0 0 12px;text-wrap:balance;color:#fff}
+.hero p{margin:0;max-width:60ch;color:#fff}
+.story{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 20px;border-radius:999px;background:var(--gold);color:#000044;font-weight:700;text-decoration:none}
+.story:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px) 56px}
+.search{position:sticky;top:0;z-index:2;background:var(--bg);padding:18px 0 12px;border-bottom:1px solid var(--line)}
+.search input{width:100%;font:16px Arial,sans-serif;padding:13px 16px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+.search input:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font:700 14px Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--head);background:transparent;color:var(--head);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000044}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000044}}
+.chips button:focus-visible{outline:3px solid var(--gold)}
+h2{font:400 30px/1.1 Georgia,serif;margin:36px 0 4px;color:var(--head)}
+.gnote{color:var(--muted);margin:0 0 12px;font-size:15px}
+dl{margin:0}
+.term{background:var(--card);border-left:4px solid var(--gold);padding:14px 18px;margin:10px 0}
+.term dt{font:400 24px/1.15 Georgia,serif}
+.term dd{margin:6px 0 0}
+.term .ctx{color:var(--muted);font-size:15px;margin-top:6px;font-style:italic}
+.empty{color:var(--muted);padding:24px 0;display:none}
+.say{background:var(--card);border-left:4px solid var(--gold);padding:16px 18px;margin-top:10px}
+.say ul{margin:8px 0 0;padding-left:20px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="inst">Ōtākou Whakaihu Waka</p>
+  <h1>Words from our talk</h1>
+  <p>Kia ora! Here are the te reo Māori words, and a few Kiwi English ones, from <b>Pizza and Personas: Student-focused design within LMS implementation</b> (Gaffney &amp; Gadsby, ASCILITE 2026). Keep it open while I talk, or come back to it later.</p>
+  <a class="story" href="../story.html">Explore Te Kōrero o Aoroa, the story behind the name →</a>
+</header>
+
+<main class="wrap">
+  <div class="search">
+    <label for="q" style="position:absolute;left:-9999px">Search the glossary</label>
+    <input id="q" type="search" placeholder="Search, e.g. whakamana or paper" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="list"></div>
+  <p class="empty" id="empty">No match. Try a shorter word, or come and ask me afterwards.</p>
+
+  <h2>Saying the words</h2>
+  <div class="say">
+    Te reo Māori has five vowels, and each is said the same way every time:
+    <ul>
+      <li><b>a</b> as in <i>car</i>, <b>e</b> as in <i>egg</i>, <b>i</b> as in <i>eat</i>, <b>o</b> as in <i>or</i>, <b>u</b> as in <i>moon</i></li>
+      <li>A macron (ā, ō) makes a vowel long: Māori is “Maa-ori”.</li>
+      <li><b>wh</b> sounds close to an English <i>f</i>. <b>ng</b> is said as in <i>singing</i>.</li>
+      <li>In southern Kāi Tahu dialect, <b>k</b> often replaces <b>ng</b>. That's why you'll see both Kāi Tahu and Ngāi Tahu.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Meanings are short and simplified. Many of these words carry far more depth than one line can hold.<br>
+    Also see the <a href="../" style="color:inherit">glossary from our other talk</a>, Beyond platform replacement.<br>Updated <span id="upd"></span> · R. Gaffney &amp; David Gadsby, Ōtākou Whakaihu Waka
+  </footer>
+</main>
+
+<script id="data" type="application/json">
+{
+ "updated": "2 December 2026",
+ "groups": [
+  {
+   "id": "ideas",
+   "name": "Ideas and values",
+   "note": "The ideas behind how we worked with students.",
+   "terms": [
+    [
+     "Whakamana",
+     "",
+     "To give mana to: to uplift, empower or restore someone's standing.",
+     "Our aim for accessibility: to whakamana disabled students, not just fix things for them."
+    ],
+    [
+     "Mana",
+     "",
+     "Standing, authority and prestige, held by a person or group and recognised by others.",
+     ""
+    ],
+    [
+     "Kanohi ki te kanohi",
+     "",
+     "Face to face. Meeting in person, so you can see each other.",
+     "Our pizza dinners with pilot students."
+    ],
+    [
+     "Mahi tahi",
+     "",
+     "Working together as one; collaboration.",
+     "How we think about partnership with students, in layers."
+    ],
+    [
+     "Te reo Māori",
+     "",
+     "The Māori language, an official language of Aotearoa New Zealand.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "place",
+   "name": "People, place and story",
+   "note": "Where Aoroa and its name come from.",
+   "terms": [
+    [
+     "Aoroa",
+     "",
+     "“The long world” or “enduring realm”. The name Māori staff gifted to Ōtākou Whakaihu Waka's learning environment (Brightspace).",
+     ""
+    ],
+    [
+     "Ōtākou Whakaihu Waka",
+     "",
+     "Our university's te reo Māori name, composed by mana whenua. Whakaihu waka is the bow of a canoe that cuts through the ocean, leaving a wake for others to follow.",
+     ""
+    ],
+    [
+     "Tāwhaki",
+     "",
+     "An ancestor in Māori tradition who climbs to the heavens to bring back the baskets of knowledge for his people.",
+     ""
+    ],
+    [
+     "Aotearoa",
+     "",
+     "The Māori name for New Zealand.",
+     ""
+    ],
+    [
+     "Kāi Tahu",
+     "",
+     "The principal iwi (tribe) of most of the South Island, including Ōtepoti Dunedin, home of Ōtākou Whakaihu Waka. Also spelt Ngāi Tahu.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "plans",
+   "name": "Plans and policies",
+   "note": "University documents named in the talk.",
+   "terms": [
+    [
+     "Pae Tata",
+     "",
+     "Otago's Strategic Plan to 2030. Pae tata means the near horizon.",
+     ""
+    ],
+    [
+     "Te Kōkeka Whakamua",
+     "",
+     "Otago's Disability Action Plan, which our accessibility baseline standards support.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "slides",
+   "name": "On our slides",
+   "note": "Words and patterns you'll see on screen.",
+   "terms": [
+    [
+     "Ngā mihi",
+     "",
+     "Thanks, greetings and acknowledgements. Often used to close a talk or a letter.",
+     "Our closing slide."
+    ],
+    [
+     "Kia ora",
+     "",
+     "Hello, thanks, or best wishes. An everyday greeting.",
+     ""
+    ],
+    [
+     "Kōwhai",
+     "",
+     "A native tree with bright yellow flowers, and the word for yellow.",
+     "The gold in our slides."
+    ],
+    [
+     "Koru",
+     "",
+     "The unfurling fern frond, a symbol of new life and growth.",
+     ""
+    ],
+    [
+     "Kōwhaiwhai",
+     "",
+     "Painted scroll patterns, traditionally on the rafters of a wharenui (meeting house).",
+     "The band on our slides is a simple koru pattern in this spirit."
+    ],
+    [
+     "Aonui",
+     "",
+     "The name of Otago's student portal, which sits alongside Aoroa.",
+     "On the banners in our photos."
+    ]
+   ]
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi English",
+   "note": "Not te reo, but it might still trip you up.",
+   "terms": [
+    [
+     "Paper",
+     "",
+     "A course or unit of study. Students take several papers each semester.",
+     ""
+    ],
+    [
+     "Hall",
+     "",
+     "A hall of residence: student accommodation, usually for first-year students.",
+     "Where the team ate lunch with students."
+    ],
+    [
+     "OUSA",
+     "",
+     "The Otago University Students' Association.",
+     "Our partners at the Student Voice tent."
+    ]
+   ]
+  }
+ ]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const list=document.getElementById('list'),q=document.getElementById('q'),chips=document.getElementById('chips'),empty=document.getElementById('empty');
+document.getElementById('upd').textContent=D.updated;
+let group='all';
+chips.innerHTML=[['all','All']].concat(D.groups.map(g=>[g.id,g.name])).map(([id,n])=>`<button type="button" data-g="${esc(id)}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join('');
+function render(){
+  const f=fold(q.value.trim());let shown=0;
+  list.innerHTML=D.groups.filter(g=>group==='all'||g.id===group).map(g=>{
+    const t=g.terms.filter(x=>!f||fold(x.join(' ')).includes(f));
+    shown+=t.length; if(!t.length)return '';
+    return `<h2>${esc(g.name)}</h2><p class="gnote">${esc(g.note)}</p><dl>`+t.map(([w,p,m,c])=>`<div class="term"><dt${g.id==='kiwi'?'':' lang="mi"'}>${esc(w)}${p?`<small>${esc(p)}</small>`:''}</dt><dd>${esc(m)}${c?`<div class="ctx">${esc(c)}</div>`:''}</dd></div>`).join('')+'</dl>';
+  }).join('');
+  empty.style.display=shown?'none':'block';
+}
+q.addEventListener('input',render);
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;group=b.dataset.g;for(const x of chips.children)x.setAttribute('aria-pressed',x===b);render();});
+render();
+}
+</script>
+</body>
+</html>
